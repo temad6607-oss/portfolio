@@ -6,8 +6,8 @@
 <meta name="description" content="ØªÙˆÙ†ÙŠ Ø¹Ù…Ø§Ø¯ Ø¹Ø´Ù… Ø§Ù„Ù„Ù‡ - Ù…ØµÙ…Ù… Ù‡ÙˆÙŠØ§Øª Ø¨ØµØ±ÙŠØ© ÙˆØ³ÙˆØ´ÙŠØ§Ù„ Ù…ÙŠØ¯ÙŠØ§ Ù„Ù„Ø¹Ù„Ø§Ù…Ø§Øª Ø§Ù„ØªØ¬Ø§Ø±ÙŠØ©">
 <meta property="og:title" content="Tony Emad Ashamalla">
 <meta property="og:description" content="Ù…ØµÙ…Ù… Ù‡ÙˆÙŠØ§Øª Ø¨ØµØ±ÙŠØ© ÙˆØ³ÙˆØ´ÙŠØ§Ù„ Ù…ÙŠØ¯ÙŠØ§ Ù„Ù„Ø¹Ù„Ø§Ù…Ø§Øª Ø§Ù„ØªØ¬Ø§Ø±ÙŠØ©">
-<meta property="og:image" content="images/tony.webp">
-<link rel="preload" as="image" href="images/tony.webp">
+<meta property="og:image" content="tony.webp">
+<link rel="preload" as="image" href="tony.webp">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 <title>Tony Emad Ashamalla</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -362,7 +362,7 @@ footer svg{width:22px;color:var(--gold)}
     </div>
     <div class="hero-mark">
       <div class="frame" aria-hidden="true"></div>
-      <div class="slab"><img src="images/tony.webp" alt="توني عماد عشم الله" width="1122" height="1402"></div>
+      <div class="slab"><img src="tony.webp" alt="توني عماد عشم الله" width="1122" height="1402"></div>
       <div class="sign" aria-hidden="true"><i></i><svg viewBox="0 0 510 448"><use href="#tmark"/></svg><i></i></div>
     </div>
   </div>
@@ -493,8 +493,8 @@ const IMG = {
 };
 /* image sources: the standalone build flips MEDIA.webp to use images/ (WebP) with light thumbnails */
 const MEDIA = { webp: true };
-const full = p => MEDIA.webp ? p.replace(/^img\//, "images/").replace(/\.(jpg|webp)$/, ".webp") : p;
-const thumb = p => MEDIA.webp ? full(p).replace(/^images\//, "images/thumbs/") : p;
+const full = p => MEDIA.webp ? p.replace(/^img\//, "").replace(/\.(jpg|webp)$/, ".webp") : p;
+const thumb = p => MEDIA.webp ? full(p) : p;
 const pic = (p, sizes, lazy = true) => MEDIA.webp
   ? `<img src="${thumb(p)}" srcset="${thumb(p)} 640w, ${full(p)} 1080w" sizes="${sizes}" alt="" ${lazy ? 'loading="lazy"' : ""} decoding="async">`
   : `<img src="${p}" alt="" ${lazy ? 'loading="lazy"' : ""} decoding="async">`;
