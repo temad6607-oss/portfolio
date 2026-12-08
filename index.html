@@ -460,7 +460,7 @@ const bestFirst = (all, top) => [...top, ...all.filter(n => !top.includes(n))];
 const GUIDER_TOP = ["71","41","06","72","44","50","02","38","42","16","20","55","58","61","43","08","59","24","37","67"];
 const RAVENOL_TOP = ["25","07","26","14","28","18","19","22","24","23","05","12","01","17","15","03"];
 const guiderAll = bestFirst(R(72).filter(n => !["10","26","27","46","62","63"].includes(n)), GUIDER_TOP);
-const ravenolAll = bestFirst(R(28), RAVENOL_TOP);
+const ravenolAll = bestFirst(R(34), RAVENOL_TOP);
 const RAVENOL_TALL = ["01","05","08","10","15","21","22","23","24","25","26"];
 const PROJECTS = [
   { id:"guider", name:"Guider", ar:"جايدر للشحن", kind:"حملة سوشيال ميديا", color:"var(--gold)", stage:"s-gold",
@@ -517,7 +517,7 @@ document.getElementById("marks").innerHTML = MARKS.map(([c, n, h]) =>
   `<div class="mark ${c}"><svg viewBox="0 0 510 448"><use href="#tmark"/></svg><div class="meta"><span class="mono">${h}</span></div></div>`).join("");
 
 /* index */
-const counts = {guider:IMG.guider.length, ravenol:28, picanha:3, naqla:8, pitstop:4, jab3ee:4, molo:1, teacher:1};
+const counts = {guider:IMG.guider.length, ravenol:34, picanha:3, naqla:8, pitstop:4, jab3ee:4, molo:1, teacher:1};
 document.getElementById("index").innerHTML = PROJECTS.map(p =>
   `<a href="#${p.id}"><span class="dot" style="background:${p.color}"></span><h3>${p.ar} <span class="lat" style="font-weight:300;color:var(--ink-soft);font-size:.55em">${p.name}</span></h3><span class="kind">${p.kind}</span><span class="n">${String(counts[p.id]).padStart(2,"0")}</span></a>`).join("");
 
@@ -559,7 +559,7 @@ B.guider = (p, i) => {
   const all = [...IMG.guider, "img/guider/62.jpg", "img/guider/26.jpg"];
   const g = reg(p.ar, all);
   const gc = reg(p.ar + " · غلاف", ["img/guider/26.jpg","img/guider/27.jpg"]);
-  return head(p, i) + reel(IMG.guider, g, () => "4/5", GUIDER_TOP.length) + `<div class="stage ${p.stage}">${igPhone("guider.shipping", "Guider For Shipping · China → Jordan", "img/guider/46.jpg", IMG.guider.slice(0, 30), g, IMG.guider.length)}
+  return head(p, i) + reel(IMG.guider, g, () => "4/5", GUIDER_TOP.length) + `<div class="stage ${p.stage}">${igPhone("guider.shipping", "Guider For Shipping · China → Jordan", "images/guider/46.webp", IMG.guider.slice(0, 30), g, IMG.guider.length)}
     <div class="stories" style="flex:none"><div class="phone"><div class="screen"><div class="story-bar"><i class="on"></i><i></i><i></i></div><img class="story-img" src="${thumb("img/guider/62.jpg")}" alt="" loading="lazy" data-g="${g}" data-i="${IMG.guider.length}"></div></div></div>
     ${note(p, false)}</div>
     <button class="cover-strip" data-g="${gc}" data-i="0" aria-label="غلاف فيسبوك"><img src="${full("img/guider/26.jpg")}" alt="" loading="lazy"></button>
@@ -568,7 +568,7 @@ B.guider = (p, i) => {
 B.ravenol = (p, i) => {
   const list = IMG.ravenol, g = reg(p.ar, list);
   const ratio = s => { const n = s.slice(-6, -4); return n === "27" ? "9/16" : RAVENOL_TALL.includes(n) ? "4/5" : "1/1"; };
-  return head(p, i) + reel(list, g, ratio, RAVENOL_TOP.length) + `<div class="stage ${p.stage}">${note(p, true)}${igPhone("ravenol.jordan", "RAVENOL Jordan · Lubricants", "RAVENOL", list, g, 28)}</div>${wall(list, g, 12)}`;
+  return head(p, i) + reel(list, g, ratio, RAVENOL_TOP.length) + `<div class="stage ${p.stage}">${note(p, true)}${igPhone("ravenol.jordan", "RAVENOL Jordan · Lubricants", "RAVENOL", list, g, 34)}</div>${wall(list, g, 12)}`;
 };
 B.picanha = (p, i) => {
   const g = reg(p.ar, IMG.picanha);
