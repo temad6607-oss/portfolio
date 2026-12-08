@@ -6,10 +6,13 @@
 <meta name="description" content="ØªÙˆÙ†ÙŠ Ø¹Ù…Ø§Ø¯ Ø¹Ø´Ù… Ø§Ù„Ù„Ù‡ - Ù…ØµÙ…Ù… Ù‡ÙˆÙŠØ§Øª Ø¨ØµØ±ÙŠØ© ÙˆØ³ÙˆØ´ÙŠØ§Ù„ Ù…ÙŠØ¯ÙŠØ§ Ù„Ù„Ø¹Ù„Ø§Ù…Ø§Øª Ø§Ù„ØªØ¬Ø§Ø±ÙŠØ©">
 <meta property="og:title" content="Tony Emad Ashamalla">
 <meta property="og:description" content="Ù…ØµÙ…Ù… Ù‡ÙˆÙŠØ§Øª Ø¨ØµØ±ÙŠØ© ÙˆØ³ÙˆØ´ÙŠØ§Ù„ Ù…ÙŠØ¯ÙŠØ§ Ù„Ù„Ø¹Ù„Ø§Ù…Ø§Øª Ø§Ù„ØªØ¬Ø§Ø±ÙŠØ©">
-<meta property="og:image" content="tony.webp">
-<link rel="preload" as="image" href="tony.webp">
+<meta property="og:image" content="images/tony.webp">
+<link rel="preload" as="image" href="images/tony.webp">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 <title>Tony Emad Ashamalla</title>
+<meta name="claude:search" content="Arabic graphic design portfolio for a brand identity and social media designer. Visitors browse projects shown in phone, business card and printed menu mockups, open any design full size, and reach the designer by WhatsApp, Behance or email. Dark charcoal and gold look with a cream identity section. Also a design showcase, online CV or work gallery.">
+
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -252,9 +255,11 @@ h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.3
 .menu-book .r{background-position:100% 0;transform-origin:left center;transform:rotateY(-18deg)}
 .menu3d:hover .l{transform:rotateY(6deg)}
 .menu3d:hover .r{transform:rotateY(-6deg)}
-.menu-switch{display:flex;gap:8px;justify-content:center;margin-top:28px}
-.menu-switch button{border:1px solid rgba(242,233,216,.35);background:transparent;color:var(--cream);padding:7px 16px;border-radius:99px;cursor:pointer;font-size:13px}
-.menu-switch button[aria-pressed="true"]{background:var(--cream);color:var(--char)}
+.menu-stack{flex-direction:column;gap:clamp(28px,5vw,56px)}
+.menu-stack .menu3d{margin:0;padding-block:0;display:flex;flex-direction:column}
+.menu3d figcaption{order:-1;display:flex;justify-content:center;align-items:baseline;gap:12px;margin-bottom:18px;color:var(--cream);font-family:var(--f-display);font-weight:500;font-size:15px}
+.menu3d figcaption .lat{font-family:var(--f-mono);font-size:12px;color:var(--gold);letter-spacing:.12em}
+@media (max-width:600px){.menu-book{transform:rotateX(8deg)}.menu-book .l{transform:rotateY(10deg)}.menu-book .r{transform:rotateY(-10deg)}}
 
 /* poster wall */
 .wall{margin-top:20px;columns:4 220px;column-gap:14px}
@@ -362,7 +367,7 @@ footer svg{width:22px;color:var(--gold)}
     </div>
     <div class="hero-mark">
       <div class="frame" aria-hidden="true"></div>
-      <div class="slab"><img src="tony.webp" alt="توني عماد عشم الله" width="1122" height="1402"></div>
+      <div class="slab"><img src="images/tony.webp" alt="توني عماد عشم الله" width="1122" height="1402"></div>
       <div class="sign" aria-hidden="true"><i></i><svg viewBox="0 0 510 448"><use href="#tmark"/></svg><i></i></div>
     </div>
   </div>
@@ -462,9 +467,9 @@ const PROJECTS = [
   { id:"ravenol", name:"Ravenol Jordan", ar:"رافينول الأردن", kind:"سوشيال ميديا لزيوت المحركات", color:"var(--gold-d)", stage:"s-char",
     desc:"زيوت ألمانية للسوق الأردني. ألوان العلامة الزرقاء والصفراء مع صور سيارات وعبوات بإضاءة درامية، وكل منشور يشرح لزوجة أو مواصفة بأسلوب بسيط.",
     chips:["٢٨ تصميمًا","حملات شهرية","منتجات"] },
-  { id:"picanha", name:"PICANHA", ar:"بيكانيا", kind:"قائمة طعام مطبوعة ثنائية الطي", color:"var(--red)", stage:"s-red",
-    desc:"قائمة برجر وساندويتشات مطبوعة على ورق كريمي، بأسعار داخل دوائر بلون أحمر اللحم وخلفية بنقشة القشور.",
-    chips:["قائمة A4 ثنائية الطي","الوجه الداخلي والخارجي","طباعة"] },
+  { id:"picanha", name:"PICANHA", ar:"بيكانيا", kind:"قائمة طعام مطبوعة", color:"var(--red)", stage:"s-red",
+    desc:"قائمة كاملة للبرجر والسلايدر والساندويتشات وأطباق الأجبان، مطبوعة على ورق كريمي بأسعار داخل دوائر بلون أحمر اللحم وخلفية بنقشة القشور.",
+    chips:["٣ صفحات مزدوجة","الغلاف والصفحات الداخلية","طباعة"] },
   { id:"naqla", name:"Naqla", ar:"نقلة للتوصيل", kind:"هوية وبطاقات وستوريز", color:"var(--green)", stage:"s-green",
     desc:"شركة توصيل ذكي في الأردن. بطاقة أعمال بوجهين، وستوريز للخدمات والأسعار بشخصية مندوب ثابتة.",
     chips:["بطاقة أعمال","٤ ستوريز","منشورات"] },
@@ -484,7 +489,7 @@ const PROJECTS = [
 const IMG = {
   guider: guiderAll.map(n => `img/guider/${n}.${+n > 70 ? "webp" : "jpg"}`),
   ravenol: P("ravenol", ravenolAll),
-  picanha: P("menu", ["01","02"]),
+  picanha: ["img/menu/01.webp", "img/menu/02.webp", "img/menu/03.webp"],
   naqla: P("naqla", R(8)),
   pitstop: P("pitstop", R(4)),
   jab3ee: P("jab3ee", R(4)),
@@ -493,8 +498,8 @@ const IMG = {
 };
 /* image sources: the standalone build flips MEDIA.webp to use images/ (WebP) with light thumbnails */
 const MEDIA = { webp: true };
-const full = p => MEDIA.webp ? p.replace(/^img\//, "").replace(/\.(jpg|webp)$/, ".webp") : p;
-const thumb = p => MEDIA.webp ? full(p) : p;
+const full = p => MEDIA.webp ? p.replace(/^img\//, "images/").replace(/\.(jpg|webp)$/, ".webp") : p;
+const thumb = p => MEDIA.webp ? full(p).replace(/^images\//, "images/thumbs/") : p;
 const pic = (p, sizes, lazy = true) => MEDIA.webp
   ? `<img src="${thumb(p)}" srcset="${thumb(p)} 640w, ${full(p)} 1080w" sizes="${sizes}" alt="" ${lazy ? 'loading="lazy"' : ""} decoding="async">`
   : `<img src="${p}" alt="" ${lazy ? 'loading="lazy"' : ""} decoding="async">`;
@@ -510,7 +515,7 @@ document.getElementById("marks").innerHTML = MARKS.map(([c, n, h]) =>
   `<div class="mark ${c}"><svg viewBox="0 0 510 448"><use href="#tmark"/></svg><div class="meta"><span class="mono">${h}</span></div></div>`).join("");
 
 /* index */
-const counts = {guider:IMG.guider.length, ravenol:28, picanha:2, naqla:8, pitstop:4, jab3ee:4, molo:1, teacher:1};
+const counts = {guider:IMG.guider.length, ravenol:28, picanha:3, naqla:8, pitstop:4, jab3ee:4, molo:1, teacher:1};
 document.getElementById("index").innerHTML = PROJECTS.map(p =>
   `<a href="#${p.id}"><span class="dot" style="background:${p.color}"></span><h3>${p.ar} <span class="lat" style="font-weight:300;color:var(--ink-soft);font-size:.55em">${p.name}</span></h3><span class="kind">${p.kind}</span><span class="n">${String(counts[p.id]).padStart(2,"0")}</span></a>`).join("");
 
@@ -565,10 +570,12 @@ B.ravenol = (p, i) => {
 };
 B.picanha = (p, i) => {
   const g = reg(p.ar, IMG.picanha);
-  return head(p, i) + `<div class="stage ${p.stage}" style="flex-direction:column"><div class="menu3d"><div class="menu-book" id="menuBook">
-    <button class="l" data-g="${g}" data-i="0" style="background-image:url(${full(IMG.picanha[0])})" aria-label="الصفحة اليسرى"></button>
-    <button class="r" data-g="${g}" data-i="0" style="background-image:url(${full(IMG.picanha[0])})" aria-label="الصفحة اليمنى"></button></div></div>
-    <div class="menu-switch"><button aria-pressed="true" data-menu="0">الوجه الداخلي</button><button aria-pressed="false" data-menu="1">الوجه الخارجي</button></div></div>`;
+  const labels = ["الغلاف الخارجي", "البرجر والسلايدر", "الساندويتشات وأطباق الأجبان"];
+  return head(p, i) + `<div class="stage ${p.stage} menu-stack">${IMG.picanha.map((s, k) =>
+    `<figure class="menu3d"><div class="menu-book">
+      <button class="l" data-g="${g}" data-i="${k}" style="background-image:url(${full(s)})" aria-label="${labels[k]}: الصفحة اليسرى"></button>
+      <button class="r" data-g="${g}" data-i="${k}" style="background-image:url(${full(s)})" aria-label="${labels[k]}: الصفحة اليمنى"></button></div>
+      <figcaption><span class="lat">0${k + 1}</span>${labels[k]}</figcaption></figure>`).join("")}</div>`;
 };
 B.naqla = (p, i) => {
   const L = IMG.naqla, g = reg(p.ar, L);
