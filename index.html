@@ -559,7 +559,7 @@ B.guider = (p, i) => {
   const all = [...IMG.guider, "img/guider/62.jpg", "img/guider/26.jpg"];
   const g = reg(p.ar, all);
   const gc = reg(p.ar + " · غلاف", ["img/guider/26.jpg","img/guider/27.jpg"]);
-  return head(p, i) + reel(IMG.guider, g, () => "4/5", GUIDER_TOP.length) + `<div class="stage ${p.stage}">${igPhone("guider.shipping", "Guider For Shipping · China → Jordan", "images/guider/46.webp", IMG.guider.slice(0, 30), g, IMG.guider.length)}
+  return head(p, i) + reel(IMG.guider, g, () => "4/5", GUIDER_TOP.length) + `<div class="stage ${p.stage}">${igPhone("guider.shipping", "Guider For Shipping · China → Jordan", "img/guider/46.jpg", IMG.guider.slice(0, 30), g, IMG.guider.length)}
     <div class="stories" style="flex:none"><div class="phone"><div class="screen"><div class="story-bar"><i class="on"></i><i></i><i></i></div><img class="story-img" src="${thumb("img/guider/62.jpg")}" alt="" loading="lazy" data-g="${g}" data-i="${IMG.guider.length}"></div></div></div>
     ${note(p, false)}</div>
     <button class="cover-strip" data-g="${gc}" data-i="0" aria-label="غلاف فيسبوك"><img src="${full("img/guider/26.jpg")}" alt="" loading="lazy"></button>
