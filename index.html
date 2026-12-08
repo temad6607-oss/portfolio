@@ -701,5 +701,10 @@ document.getElementById("links").innerHTML = LINKS.map(([k, ic, label, href, txt
 }).join("");
 </script>
 
+
+<script>
+(function(){try{if(sessionStorage.getItem('tv'))return;sessionStorage.setItem('tv','1')}catch(e){}
+fetch('https://abacus.jasoncameron.dev/hit/tony-portfolio-2026/visits',{mode:'cors'}).catch(function(){});})();
+</script>
 </body>
 </html>
